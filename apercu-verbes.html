@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Les verbes du quotidien — Daridja avec Aya</title>
+<!-- latin : Fredoka | arabe : Baloo Bhaijaan 2 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#6BBF59;--dark:#3E7A32;--pale:#EAF4E6;--cream:#FBF8F0;
+      --ink:#1A1F1A;--red:#D21034;--line:#D8E5D3;--mut:#6E7F68;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);
+     font-family:'Fredoka',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.ar{font-family:'Baloo Bhaijaan 2',serif;direction:rtl;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 64px}
+
+header{background:var(--green);color:#fff;padding:26px 0 22px;margin-bottom:0}
+header .wrap{padding-bottom:0}
+header .k{font-size:11px;letter-spacing:3px;opacity:.9}
+header h1{font-size:26px;font-weight:700;margin:8px 0 4px;line-height:1.15}
+header .sub{font-size:14px;opacity:.94}
+
+.bar{position:sticky;top:0;z-index:20;background:var(--cream);
+     padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.bar .wrap{padding-bottom:0}
+.search{width:100%;padding:13px 16px;font:inherit;font-size:16px;
+        border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.search:focus{outline:none;border-color:var(--green)}
+.count{font-size:12px;color:var(--mut);margin-top:7px}
+
+.intro{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.intro summary{padding:13px 15px;cursor:pointer;font-weight:600;color:var(--dark);font-size:15px}
+.intro .ib{padding:0 15px 14px;font-size:14px}
+.intro p{margin:0 0 9px}
+.k{display:inline-block;background:var(--green);color:#fff;border-radius:20px;
+   padding:1px 9px;font-weight:600;font-size:13px;margin-right:2px}
+.intro .pr{font-weight:600;color:var(--dark);font-size:15px;margin-top:11px}
+.resume{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.resume summary{padding:13px 15px;cursor:pointer;font-weight:600;color:var(--dark);font-size:15px}
+.resume .rb{padding:2px 15px 16px}
+.resume .lead{font-size:14px;color:#4A5A45;line-height:1.6;margin:0 0 14px}
+.resume h4{font-size:14.5px;color:var(--dark);margin:16px 0 7px;
+           border-left:3px solid var(--green);padding-left:9px}
+.resume p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
+.resume .tip{font-size:12.5px;color:var(--mut);background:#FAFCF9;
+             border-radius:8px;padding:9px 12px;margin-top:6px}
+.resume .ex-line{font-size:14px;color:var(--dark)}
+.resume table.mini{width:100%;border-collapse:collapse;margin:4px 0 4px;
+                   border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.resume table.mini td{padding:7px 11px;font-size:13.5px;border-bottom:1px solid #EDF3EB}
+.resume table.mini tr:last-child td{border-bottom:0}
+.resume table.mini tbody tr:nth-child(even) td{background:#FAFCF9}
+.resume td.p{font-weight:600;color:var(--dark);width:34%;white-space:nowrap}
+.resume td.p em{font-style:normal;font-weight:500;color:var(--mut);font-size:11.5px;margin-left:4px}
+.v{background:#fff;border:1px solid var(--line);border-radius:12px;
+   margin-top:12px;overflow:hidden}
+.vh{display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;
+    background:var(--green);color:#fff}
+.vh .fr{font-size:17px;font-weight:700;letter-spacing:.4px;flex:1;min-width:0}
+.vh .rt{font-size:13px;opacity:.95;white-space:nowrap}
+.vh .rt .ar{font-size:17px;margin-left:6px}
+.vh .chev{font-size:13px;opacity:.9;transition:transform .18s}
+.v.open .vh .chev{transform:rotate(180deg)}
+.vb{display:none}
+.v.open .vb{display:block}
+
+.play{display:flex;align-items:center;gap:9px;width:100%;border:0;
+      background:var(--pale);color:var(--dark);font:inherit;font-weight:600;
+      font-size:14px;padding:12px 15px;cursor:pointer;border-bottom:1px solid var(--line)}
+.play:disabled{opacity:.5;cursor:default}
+.play .ico{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+           display:grid;place-items:center;font-size:11px;flex:none}
+.play.on .ico{background:var(--red)}
+
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:#F2F8EF;color:var(--dark);font-size:10px;letter-spacing:.9px;
+   font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;font-size:14px;border-bottom:1px solid #EDF3EB;
+   overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#FAFCF9}
+td.p{font-weight:700;color:var(--dark);font-size:15px;width:23%;line-height:1.2}
+td.p em{display:block;font-style:normal;font-weight:500;font-size:10.5px;color:var(--mut);letter-spacing:.2px;margin-top:1px}
+td.fu{color:var(--dark);font-weight:600}
+td.fu i{color:var(--red);font-style:normal;font-weight:700}
+
+.ex{background:var(--pale);padding:13px 15px}
+.ex .l1{font-family:'Baloo Bhaijaan 2',serif;direction:rtl;font-size:21px;line-height:1.4}
+.ex .l2{font-size:15px;font-weight:600;color:var(--dark);margin-top:2px}
+.ex .l3{font-size:13px;color:#5E6E58;font-style:italic}
+.q{font-size:12.5px;color:#5E6E58;line-height:1.5;padding:10px 15px;
+   background:#FBF6E8;border-top:1px solid var(--line)}
+.q b{color:var(--red)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55;padding:11px 15px;
+      border-left:3px solid var(--green);margin:11px 15px 13px;background:#FAFCF9}
+.empty{text-align:center;color:var(--mut);padding:44px 0;font-size:14px}
+footer{text-align:center;color:#8AA383;font-size:12px;padding:30px 0 0}
+@media(max-width:420px){td{font-size:13px;padding:7px 8px}td.p{font-size:11px}}
+.resume p.regle{font-size:13.5px;color:var(--dark);font-weight:600;background:var(--pale);border-radius:8px;padding:8px 12px;margin:0 0 8px}
+.resume td.fr{color:var(--mut);font-size:12.5px;font-style:italic}
+
+/* ---------- arabe : interrupteur + affichage dans les tableaux ---------- */
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}
+.meta .count{margin-top:0}
+.arbtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;font-weight:600;
+       padding:5px 12px 5px 8px;border:1.5px solid var(--line);border-radius:20px;background:#fff;
+       color:var(--dark);cursor:pointer;white-space:nowrap}
+.arbtn .glyph{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
+              background:var(--pale);font-size:14px;line-height:1;padding-bottom:3px}
+.arbtn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.arbtn[aria-pressed="true"] .glyph{background:rgba(255,255,255,.28);color:#fff}
+.a{display:none}
+body.show-ar .a{display:block;text-align:left}
+td .a{font-size:17px;line-height:1.35;color:var(--ink);font-weight:500;margin-top:2px}
+td.p .a{font-size:16px;font-weight:600;color:var(--dark)}
+td.fu .a i{color:var(--red)}
+@media(max-width:420px){td .a{font-size:15.5px}td.p .a{font-size:14.5px}}
+
+/* ---------- quiz ---------- */
+.v{scroll-margin-top:118px}
+button:focus-visible{outline:2px solid var(--dark);outline-offset:2px}
+.qz{border-top:1px solid var(--line);background:#fff}
+.qz-start{display:flex;align-items:center;gap:9px;width:100%;border:0;background:var(--pale);
+          color:var(--dark);font:inherit;font-weight:600;font-size:14px;padding:12px 15px;cursor:pointer;text-align:left}
+.qz-start .ico{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;
+               display:grid;place-items:center;font-size:14px;flex:none}
+.qz-intro p{margin:0;padding:13px 15px 12px;font-size:14px;color:#4A5A45;line-height:1.55}
+.qz-box{padding:14px 15px 16px;background:#FBFDFA}
+.qz-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;
+        color:var(--mut);margin-bottom:9px;min-height:28px}
+.qz-x{border:0;background:none;font:inherit;font-size:13px;color:var(--mut);cursor:pointer;padding:4px 8px;margin-right:-8px}
+.qz-q{font-size:15.5px;line-height:1.45;margin-bottom:12px;outline:none}
+.qz-q b{color:var(--dark)}
+.qz-sent{background:var(--pale);border-radius:10px;padding:10px 13px;margin-top:9px}
+.qz-sent .az{font-weight:600;color:var(--dark);font-size:16px}
+.qz-sent .a{font-size:19px;color:var(--ink)}
+.qz-o{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.4;
+      padding:11px 14px;margin:0 0 8px;border:1.5px solid var(--line);border-radius:11px;
+      background:#fff;color:var(--ink);cursor:pointer}
+.qz-o:hover:not(:disabled){border-color:var(--green)}
+.qz-o:disabled{cursor:default}
+.qz-o .a{font-size:17px;margin-top:1px}
+.qz-o .mk{float:right;font-weight:700;margin-left:10px}
+.qz-o.ok{border-color:var(--green);background:var(--pale);color:var(--dark);font-weight:600}
+.qz-o.no{border-color:var(--red);background:#FDECEF;color:#8E1B30}
+.qz-fb{font-size:13.5px;line-height:1.55;margin:6px 0 12px;color:#4A5A45}
+.qz-fb b{color:var(--dark)}
+.qz-fb .verdict{font-weight:700}
+.qz-fb .verdict.ok{color:var(--dark)}
+.qz-fb .verdict.no{color:var(--red)}
+.qz-btn{display:inline-block;font:inherit;font-size:14.5px;font-weight:600;padding:10px 20px;border:0;
+        border-radius:22px;background:var(--green);color:#fff;cursor:pointer}
+.qz-btn.alt{background:#fff;color:var(--dark);border:1.5px solid var(--line)}
+.qz-btn[hidden]{display:none}
+.qz-end{text-align:center;padding:6px 0 2px}
+.qz-score{font-size:34px;font-weight:700;color:var(--dark);line-height:1.1}
+.qz-msg{font-size:14px;color:#4A5A45;margin:6px 0 14px}
+.qz-rev{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.qz-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px}
+.chip{font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:20px;border:1.5px solid var(--line);
+      background:#fff;color:var(--dark);cursor:pointer}
+.fq .vh{cursor:default}
+.fq{margin-top:22px}
+
+.lockbox{background:#FBF6E8;border:1.5px dashed #E3C98A;border-radius:12px;padding:14px 15px;text-align:center}
+.lockbox .lk-ico{font-size:24px}
+.lockbox p{font-size:13.5px;margin:6px 0}
+.lockbox .lk-small{color:var(--mut);font-size:12.5px}
+.locked{margin-top:22px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px 16px 18px;text-align:center}
+.lk-k{font-size:11px;letter-spacing:2.5px;color:var(--red);font-weight:700}
+.locked h2{font-size:23px;line-height:1.2;margin:6px 0 8px;color:var(--ink)}
+.locked .lk-head p{font-size:14px;color:#4A5A45;margin:0 0 14px}
+.lk-fake{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.lk-row{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;font-size:14px;padding:8px 10px;
+        border-bottom:1px solid #EDF3EB;filter:blur(3.5px);user-select:none}
+.lk-row:nth-child(even){background:#FAFCF9}
+.lk-pad{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px}
+.lchip{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--pale);color:var(--dark)}
+.lchip::before{content:"🔒 ";font-size:10px}
+.lk-list{text-align:left;list-style:none;padding:0;margin:0 auto 18px;max-width:460px}
+.lk-list li{font-size:14px;padding:6px 0 6px 28px;position:relative;border-bottom:1px solid #F0F4EE}
+.lk-list li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:700}
+.lk-btn{display:block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:17px;
+        padding:15px 18px;border-radius:30px;box-shadow:0 4px 0 #9E0C27}
+.lk-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9E0C27}
+.lk-note{font-size:12px;color:var(--mut);margin:10px 0 0}
+</style></head><body>
+
+<header><div class="wrap">
+  <div class="k">DARIDJA AVEC AYA · APERÇU OFFERT</div>
+  <h1>Les verbes du quotidien</h1>
+  <div class="sub">6 verbes offerts sur les 82 du guide · passé, présent, futur · prononcés par Aya</div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <input class="search" id="q" type="search" autocomplete="off"
+         placeholder="Chercher parmi les 6 verbes offerts…">
+  <div class="meta">
+    <div class="count" id="count"></div>
+    <button class="arbtn" id="arToggle" type="button" aria-pressed="false"><span class="glyph ar" lang="ar">ع</span><span id="arLbl">Afficher l'arabe</span></button>
+  </div>
+</div></div>
+
+<div class="wrap">
+<details class="intro"><summary>Avant de commencer — les lettres et les pronoms</summary>
+ <div class="ib">
+  <p><b>Les chiffres remplacent des sons qui n'existent pas en français.</b></p>
+  <p><span class="k">7</span> ح h soufflé &nbsp; <span class="k">3</span> ع son de gorge &nbsp;
+     <span class="k">9</span> ق k tout au fond &nbsp;
+     <span class="k">2</span> أ le son de <i>2al</i><br>
+     <span class="k">gh</span> غ proche du r &nbsp; <span class="k">kh</span> خ jota &nbsp;
+     <span class="k">dh</span> ض ظ d épais</p>
+  <p><b>Le 9 change selon la région.</b> Ici il se lit ق. Ailleurs vous entendrez
+  un <b>g</b>, ou le son <b>أ</b>, qu'on note <b>2</b>. Trois façons de dire le même mot :
+  <b>9al</b>, <b>gal</b>, <b>2al</b> — « il a dit ». Aucune n'est plus juste que l'autre.
+  Les enregistrements gardent la même prononciation du début à la fin.</p>
+  <p><b>Les pronoms ne se disent presque jamais.</b> On dit <b>chrit</b>, pas <b>ana chrit</b>.
+  La forme du verbe porte déjà la personne. Le pronom ne s'ajoute que pour insister :
+  <b>ana chrit</b> = c'est <i>moi</i> qui ai acheté.</p>
+  <p class="pr">ana &nbsp;·&nbsp; 7na &nbsp;·&nbsp; nta &nbsp;·&nbsp; nti &nbsp;·&nbsp; ntouma
+     &nbsp;·&nbsp; houwa &nbsp;·&nbsp; hiya &nbsp;·&nbsp; houma</p>
+ </div></details>
+
+<details class="resume"><summary>Résumé — les 3 temps : présent, futur, passé</summary>
+ <div class="rb">
+
+  <h4>1 · Le présent simple</h4>
+  <p class="regle">Verbe exemple : rou7 (aller)</p>
+  <table class="mini"><tbody>
+   <tr><td class="p">ana</td><td>nrou7</td><td class="fr">je vais</td></tr>
+   <tr><td class="p">7na</td><td>nrou7ou</td><td class="fr">nous allons</td></tr>
+   <tr><td class="p">nta</td><td>trou7</td><td class="fr">tu vas (m)</td></tr>
+   <tr><td class="p">nti</td><td>trou7i</td><td class="fr">tu vas (f)</td></tr>
+   <tr><td class="p">ntouma</td><td>trou7ou</td><td class="fr">vous allez</td></tr>
+   <tr><td class="p">houwa</td><td>yrou7</td><td class="fr">il va</td></tr>
+   <tr><td class="p">hiya</td><td>trou7</td><td class="fr">elle va</td></tr>
+   <tr><td class="p">houma</td><td>yrou7ou</td><td class="fr">ils / elles vont</td></tr>
+  </tbody></table>
+
+  <h4>2 · Le futur</h4>
+  <p class="regle">RA7 (ou GHADI) + le verbe conjugué au présent.</p>
+  <table class="mini"><tbody>
+   <tr><td class="p">ana</td><td>ra7 nrou7</td><td class="fr">je vais aller</td></tr>
+   <tr><td class="p">7na</td><td>ra7 nrou7o</td><td class="fr">nous allons aller</td></tr>
+   <tr><td class="p">nta</td><td>ra7 trou7</td><td class="fr">tu vas aller</td></tr>
+   <tr><td class="p">nti</td><td>ra7 trou7i</td><td class="fr">tu vas aller</td></tr>
+   <tr><td class="p">ntouma</td><td>ra7 trou7o</td><td class="fr">vous allez aller</td></tr>
+   <tr><td class="p">houwa</td><td>ra7 yrou7</td><td class="fr">il va aller</td></tr>
+   <tr><td class="p">hiya</td><td>ra7 trou7</td><td class="fr">elle va aller</td></tr>
+   <tr><td class="p">houma</td><td>ra7 yrou7o</td><td class="fr">ils / elles vont aller</td></tr>
+  </tbody></table>
+  <p class="tip">« ghadi » (ex. ghadi n7awes = je vais voyager) s'utilise de façon interchangeable avec « ra7 » selon le verbe ou le locuteur.</p>
+
+  <h4>3 · Le passé</h4>
+  <div class="lockbox">
+   <div class="lk-ico">🔒</div>
+   <p><b>Les 4 règles du passé</b> — verbe régulier, verbe en « a », verbe avec chedda,
+   verbe avec une voyelle au milieu — sont dans le guide complet.</p>
+   <p class="lk-small">Une fois qu'on les connaît, on peut mettre presque n'importe quel verbe au passé.</p>
+  </div>
+ </div></details>
+<div id="list"></div>
+  <div class="v open fq" id="fq">
+    <div class="vh"><span class="fr">Quiz final</span><span class="rt" id="fqSub"></span></div>
+    <div class="vb"><div class="qz" id="fqBox"></div></div>
+  </div>
+<section class="locked">
+    <div class="lk-head">
+      <div class="lk-k">DANS LE GUIDE COMPLET</div>
+      <h2>Encore 76 verbes vous attendent</h2>
+      <p>Même format que les 6 que vous venez de voir : les 3 temps, la phrase d'exemple,
+      l'audio d'Aya et un quiz après chaque verbe.</p>
+    </div>
+    <div class="lk-fake" aria-hidden="true">
+      <div class="lk-row"><span>ana</span><span>Chrit</span><span>Nechri</span><span>Ra7 nechri</span></div>
+      <div class="lk-row"><span>7na</span><span>Chrina</span><span>Nechrou</span><span>Ra7 nechrou</span></div>
+      <div class="lk-row"><span>nta</span><span>Chrit</span><span>Techri</span><span>Ra7 techri</span></div>
+      <div class="lk-row"><span>nti</span><span>Chriti</span><span>Techri</span><span>Ra7 techri</span></div>
+      <div class="lk-pad">🔒</div>
+    </div>
+    <div class="lchips"><span class="lchip">ACHETER</span><span class="lchip">AIDER</span><span class="lchip">APPELER</span><span class="lchip">APPORTER</span><span class="lchip">APPRENDRE</span><span class="lchip">ARRIVER</span><span class="lchip">S&#x27;ASSEOIR</span><span class="lchip">ATTENDRE</span><span class="lchip">AUGMENTER</span><span class="lchip">BOIRE</span><span class="lchip">BOUGER</span><span class="lchip">BRÛLER</span><span class="lchip">CHERCHER / VOYAGER</span><span class="lchip">CHOISIR</span><span class="lchip">COMMENCER</span><span class="lchip">COMPTER</span><span class="lchip">CONDUIRE</span><span class="lchip">CONNAÎTRE / SAVOIR</span><span class="lchip">COUPER</span><span class="lchip">COURIR</span><span class="lchip">CUISINER</span><span class="lchip">DEMANDER</span><span class="lchip">DESCENDRE</span><span class="lchip">DÉTESTER</span><span class="lchip">DEVOIR</span><span class="lchip">DIRE</span><span class="lchip">DISCUTER</span><span class="lchip">DONNER</span><span class="lchip">DORMIR</span><span class="lchip">ÉCOUTER / ENTENDRE</span><span class="lchip">ÉCRIRE</span><span class="lchip">ENTRER</span><span class="lchip">ENVOYER</span><span class="lchip">ESSAYER</span><span class="lchip">EXPLIQUER</span><span class="lchip">FAIRE</span><span class="lchip">FERMER</span><span class="lchip">FINIR / CONTINUER</span><span class="lchip">GAGNER</span><span class="lchip">GARANTIR</span><span class="lchip">JETER</span><span class="lchip">JOUER</span><span class="lchip">LAVER</span><span class="lchip">SE LEVER / SE RÉVEILLER</span><span class="lchip">LIRE / ÉTUDIER</span><span class="lchip">MANGER</span><span class="lchip">MARCHER</span><span class="lchip">METTRE</span><span class="lchip">MONTER</span><span class="lchip">MONTRER</span><span class="lchip">NETTOYER</span><span class="lchip">OUBLIER</span><span class="lchip">OUVRIR</span><span class="lchip">PAYER</span><span class="lchip">PENSER</span><span class="lchip">PLEURER</span><span class="lchip">POUVOIR</span><span class="lchip">PRENDRE / EMPORTER</span><span class="lchip">PRÉPARER</span><span class="lchip">QUITTER / ARRÊTER</span><span class="lchip">RACONTER</span><span class="lchip">RÉPONDRE</span><span class="lchip">RESTER</span><span class="lchip">RIRE</span><span class="lchip">SENTIR</span><span class="lchip">SORTIR / PARTIR</span><span class="lchip">SOURIRE</span><span class="lchip">TENIR</span><span class="lchip">TOMBER</span><span class="lchip">TRAVAILLER</span><span class="lchip">TROUVER</span><span class="lchip">UTILISER</span><span class="lchip">VENDRE</span><span class="lchip">VENIR</span><span class="lchip">VIVRE</span><span class="lchip">VOIR / REGARDER</span></div>
+    <ul class="lk-list">
+      <li>82 verbes du quotidien, conjugués au passé, au présent et au futur</li>
+      <li>Chaque verbe prononcé par Aya, Algérienne native</li>
+      <li>Écrit en arabe et en lettres latines, avec la traduction</li>
+      <li>Un quiz après chaque verbe + 10 quiz de révision</li>
+      <li>Une barre de recherche pour trouver un verbe en 2 secondes</li>
+      <li>Les 4 règles du passé expliquées simplement</li>
+    </ul>
+    <a class="lk-btn" href="https://daridjaya.systeme.io/commencez-7d56cc94" target="_top">Débloquer les 82 verbes — 24,99 €</a>
+    <p class="lk-note">Accès en ligne sur téléphone, tablette ou ordinateur.</p>
+  </section>
+  <footer>Aperçu offert par Aya · daridja_avec_aya</footer>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   AUDIO — une seule ligne a changer.
+   Mets ici l'adresse du dossier ou tu heberges tes MP3, avec le / final.
+   Chaque fichier doit s'appeler comme le "slug" du verbe : acheter.mp3,
+   aimer-vouloir.mp3, s-asseoir.mp3 ... (la liste exacte est dans le
+   fichier noms_fichiers_audio.txt fourni a cote).
+   Tant que cette ligne est vide, les boutons affichent "bientot".
+------------------------------------------------------------------ */
+const AUDIO_BASE = "";
+
+/* Adresses données une par une, quand l'hébergeur ne garde pas les noms
+   de fichiers (Google Drive par exemple). Prioritaire sur AUDIO_BASE. */
+const AUDIO_MAP = {
+  "avoir": "https://ayausen7-a11y.github.io/darija/Avoir%20.mp3.m4a",
+  "etre": "https://ayausen7-a11y.github.io/darija/etre%20.m4a.m4a",
+  "aller": "https://ayausen7-a11y.github.io/darija/Aller%20.mp3.m4a",
+  "aimer": "https://ayausen7-a11y.github.io/darija/Aimer%20.mp3.m4a",
+  "parler": "https://ayausen7-a11y.github.io/darija/parler%20.m4a.m4a",
+  "comprendre": "https://ayausen7-a11y.github.io/darija/Comprendre.m4a.m4a"
+};
+
+const DATA = [{"t": "AVOIR", "r": "3and", "a": "عند", "s": "avoir", "rows": [["Je", "ana", "Kan 3andi", "3andi", "Ra7 ykoun 3andi", "كان عندي", "عندي", "راح يكون عندي"], ["Nous", "7na", "Kan 3andna", "3andna", "Ra7 ykoun 3andna", "كان عندنا", "عندنا", "راح يكون عندنا"], ["Tu (masc)", "nta", "Kan 3andek", "3andek", "Ra7 ykoun 3andek", "كان عندك", "عندك", "راح يكون عندك"], ["Tu (fém)", "nti", "Kan 3andek", "3andek", "Ra7 ykoun 3andek", "كان عندك", "عندك", "راح يكون عندك"], ["Vous", "ntouma", "Kan 3andkoum", "3andkoum", "Ra7 ykoun 3andkoum", "كان عندكم", "عندكم", "راح يكون عندكم"], ["Il", "houwa", "Kan 3andou", "3andou", "Ra7 ykoun 3andou", "كان عندو", "عندو", "راح يكون عندو"], ["Elle", "hiya", "Kan 3andha", "3andha", "Ra7 ykoun 3andha", "كان عندها", "عندها", "راح يكون عندها"], ["Ils / elles", "houma", "Kan 3andhoum", "3andhoum", "Ra7 ykoun 3andhoum", "كان عندهم", "عندهم", "راح يكون عندهم"]], "ex": {"ar": "عندي وقت اليوم", "az": "3andi wa9t elyoum", "fr": "J'ai du temps aujourd'hui"}, "n": "AVOIR N'EST PAS UN VERBE EN DARIJA. C'est « 3and » — chez — suivi du pronom : 3and + i = chez moi = j'ai. Ne cherchez pas de conjugaison, il n'y en a pas. Au passé on ajoute « kan », au futur « ra7 ykoun ».", "q": false}, {"t": "ÊTRE", "r": "kan", "a": "كان", "s": "etre", "rows": [["Je", "ana", "Kount", "Rani", "Ra7 nkoun", "كنت", "راني", "راح نكون"], ["Nous", "7na", "Kounna", "Rana", "Ra7 nkounou", "كنّا", "رانا", "راح نكونو"], ["Tu (masc)", "nta", "Kount", "Rak", "Ra7 tkoun", "كنت", "راك", "راح تكون"], ["Tu (fém)", "nti", "Kounti", "Raki", "Ra7 tkouni", "كنتي", "راكي", "راح تكوني"], ["Vous", "ntouma", "Kountou", "Rakoum", "Ra7 tkounou", "كنتو", "راكم", "راح تكونو"], ["Il", "houwa", "Kan", "Rah", "Ra7 ykoun", "كان", "راه", "راح يكون"], ["Elle", "hiya", "Kanet", "Rahi", "Ra7 tkoun", "كانت", "راهي", "راح تكون"], ["Ils / elles", "houma", "Kanou", "Rahoum", "Ra7 ykounou", "كانو", "راهم", "راح يكونو"]], "ex": {"ar": "كنت عيّان لبارح", "az": "Kount 3eyyan lbara7", "fr": "J'étais fatigué hier"}, "n": "Au présent, « être » ne se conjugue pas comme en français : on utilise rani, rak, rah… « Rani 3eyyan » = je suis fatigué. La forme courte « ana 3eyyan » existe aussi, sans aucun verbe. Au futur : « ra7 nkoun ».", "q": false}, {"t": "ALLER", "r": "ra7", "a": "راح", "s": "aller", "rows": [["Je", "ana", "Ro7t", "Nro7", "Ra7 nro7", "روحت", "نروح", "راح نروح"], ["Nous", "7na", "Ro7na", "Nro7ou", "Ra7 nro7ou", "روحنا", "نروحو", "راح نروحو"], ["Tu (masc)", "nta", "Ro7t", "Tro7", "Ra7 tro7", "روحت", "تروح", "راح تروح"], ["Tu (fém)", "nti", "Ro7ti", "Tro7i", "Ra7 tro7i", "روحتي", "تروحي", "راح تروحي"], ["Vous", "ntouma", "Ro7tou", "Tro7ou", "Ra7 tro7ou", "روحتو", "تروحو", "راح تروحو"], ["Il", "houwa", "Ra7", "Yro7", "Ra7 yro7", "راح", "يروح", "راح يروح"], ["Elle", "hiya", "Ra7et", "Tro7", "Ra7 tro7", "راحت", "تروح", "راح تروح"], ["Ils / elles", "houma", "Ra7ou", "Yro7ou", "Ra7 yro7ou", "راحو", "يروحو", "راح يروحو"]], "ex": {"ar": "راح نروح للخدمة", "az": "Ra7 nro7 lelkhedma", "fr": "Je vais aller au travail"}, "n": "Attention : « Ra7 » tout seul = il est allé (passé). « Ra7 » devant un verbe = marqueur du futur. Même mot, deux rôles. C'est le piège numéro un de ce support.", "q": false}, {"t": "AIMER / VOULOIR", "r": "7ab", "a": "حب", "s": "aimer", "rows": [["Je", "ana", "7abit", "N7ab", "Ra7 n7ab", "حبيت", "نحب", "راح نحب"], ["Nous", "7na", "7abina", "N7abou", "Ra7 n7abou", "حبينا", "نحبو", "راح نحبو"], ["Tu (masc)", "nta", "7abit", "T7ab", "Ra7 t7ab", "حبيت", "تحب", "راح تحب"], ["Tu (fém)", "nti", "7abiti", "T7abi", "Ra7 t7abi", "حبيتي", "تحبي", "راح تحبي"], ["Vous", "ntouma", "7abitou", "T7abou", "Ra7 t7abou", "حبيتو", "تحبو", "راح تحبو"], ["Il", "houwa", "7ab", "Y7ab", "Ra7 y7ab", "حب", "يحب", "راح يحب"], ["Elle", "hiya", "7abet", "T7ab", "Ra7 t7ab", "حبت", "تحب", "راح تحب"], ["Ils / elles", "houma", "7abou", "Y7abou", "Ra7 y7abou", "حبو", "يحبو", "راح يحبو"]], "ex": {"ar": "نحب نتعلم الدارجة", "az": "N7ab net3alem eddaridja", "fr": "J'aime / je veux apprendre la darija"}, "n": "Un seul verbe pour aimer et vouloir. Variantes régionales : « bgha » (بغى) à l'ouest, « chta » (شتى) à l'est et un peu au centre.", "q": false}, {"t": "PARLER", "r": "hder", "a": "هدر", "s": "parler", "rows": [["Je", "ana", "Hdert", "Nahder", "Ra7 nahder", "هدرت", "نهدر", "راح نهدر"], ["Nous", "7na", "Hderna", "Nahedrou", "Ra7 nahedrou", "هدرنا", "نهدرو", "راح نهدرو"], ["Tu (masc)", "nta", "Hdert", "Tahder", "Ra7 tahder", "هدرت", "تهدر", "راح تهدر"], ["Tu (fém)", "nti", "Hderti", "Tahedri", "Ra7 tahedri", "هدرتي", "تهدري", "راح تهدري"], ["Vous", "ntouma", "Hdertou", "Tahedrou", "Ra7 tahedrou", "هدرتو", "تهدرو", "راح تهدرو"], ["Il", "houwa", "Hder", "Yahder", "Ra7 yahder", "هدر", "يهدر", "راح يهدر"], ["Elle", "hiya", "Hadret", "Tahder", "Ra7 tahder", "هدرت", "تهدر", "راح تهدر"], ["Ils / elles", "houma", "Hedrou", "Yahedrou", "Ra7 yahedrou", "هدرو", "يهدرو", "راح يهدرو"]], "ex": {"ar": "نهدر بالدارجة", "az": "Nahder beddaridja", "fr": "Je parle en darija"}, "n": "", "q": false}, {"t": "COMPRENDRE", "r": "fham", "a": "فهم", "s": "comprendre", "rows": [["Je", "ana", "Fhamt", "Nefham", "Ra7 nefham", "فهمت", "نفهم", "راح نفهم"], ["Nous", "7na", "Fhamna", "Nefahmou", "Ra7 nefahmou", "فهمنا", "نفهمو", "راح نفهمو"], ["Tu (masc)", "nta", "Fhamt", "Tefham", "Ra7 tefham", "فهمت", "تفهم", "راح تفهم"], ["Tu (fém)", "nti", "Fhamti", "Tefahmi", "Ra7 tefahmi", "فهمتي", "تفهمي", "راح تفهمي"], ["Vous", "ntouma", "Fhamtou", "Tefahmou", "Ra7 tefahmou", "فهمتو", "تفهمو", "راح تفهمو"], ["Il", "houwa", "Fham", "Yefham", "Ra7 yefham", "فهم", "يفهم", "راح يفهم"], ["Elle", "hiya", "Fahmet", "Tefham", "Ra7 tefham", "فهمت", "تفهم", "راح تفهم"], ["Ils / elles", "houma", "Fahmou", "Yefahmou", "Ra7 yefahmou", "فهمو", "يفهمو", "راح يفهمو"]], "ex": {"ar": "فهمت كلش", "az": "Fhamt koulech", "fr": "J'ai tout compris"}, "n": "À ne pas confondre avec EXPLIQUER (fahem) : « fhamt » = j'ai compris, « fahemt » = j'ai expliqué.", "q": false}];
+
+const list = document.getElementById('list');
+const q = document.getElementById('q');
+const countEl = document.getElementById('count');
+let current = null;
+
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g,'').toLowerCase();
+
+const PRON_AR = {ana:'أنا','7na':'حنا',nta:'نتا',nti:'نتي',ntouma:'نتوما',houwa:'هو',hiya:'هي',houma:'هوما'};
+const ar = s => `<span class="ar a" lang="ar">${s}</span>`;
+
+function card(v, i){
+  const rows = v.rows.map(r => `<tr>
+     <td class="p">${r[1]}<em>${r[0]}</em>${ar(PRON_AR[r[1]])}</td>
+     <td>${r[2]}${ar(r[5])}</td><td>${r[3]}${ar(r[6])}</td>
+     <td class="fu"><i>Ra7</i>${r[4].slice(3)}${ar('<i>راح</i>' + r[7].slice(3))}</td></tr>`).join('');
+  const note = v.n ? `<div class="note">${v.n}</div>` : '';
+  const q = v.q ? `<div class="q"><b>9</b> = ق. Dans d'autres régions, le même mot se dit avec un
+     <b>g</b>, ou avec le son <b>أ</b> — celui du « a » de <b>2al</b>. Aya le prononce ق.</div>` : '';
+  const src = AUDIO_MAP[v.s] || (AUDIO_BASE ? AUDIO_BASE + v.s + ".m4a" : "");
+  const btn = src
+    ? `<button class="play" data-src="${src}">
+         <span class="ico">&#9654;</span><span class="lbl">Écouter la prononciation</span></button>`
+    : `<button class="play" disabled><span class="ico">&#9654;</span>
+         <span class="lbl">Prononciation — bientôt disponible</span></button>`;
+  return `<div class="v" data-k="${norm(v.t+' '+v.r+' '+v.a+' '+v.ex.az)}">
+    <div class="vh"><span class="fr">${v.t}</span>
+      <span class="rt">${v.r}<span class="ar">${v.a}</span></span>
+      <span class="chev">&#9660;</span></div>
+    <div class="vb">${btn}
+      <table><thead><tr><th>TEMPS</th><th>PASSÉ</th><th>PRÉSENT</th><th>FUTUR</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <div class="ex"><div class="l1">${v.ex.ar}</div>
+        <div class="l2">${v.ex.az}</div><div class="l3">${v.ex.fr}</div></div>
+      ${q}${note}
+      <div class="qz" data-verb="${i}"></div></div></div>`;
+}
+
+list.innerHTML = DATA.map(card).join('');
+const cards = [...list.children];
+if (cards[0]) cards[0].classList.add('open');
+countEl.textContent = DATA.length + ' verbes';
+
+list.addEventListener('click', ev => {
+  const head = ev.target.closest('.vh');
+  if (head){ head.parentElement.classList.toggle('open'); return; }
+
+  const b = ev.target.closest('.play');
+  if (!b || b.disabled) return;
+  const lbl = b.querySelector('.lbl');
+  if (current && current.b === b){                 // stop
+    current.a.pause(); reset(); return;
+  }
+  if (current) { current.a.pause(); reset(); }
+  const a = new Audio(b.dataset.src);
+  current = {a, b};
+  b.classList.add('on'); lbl.textContent = 'Lecture…';
+  a.play().catch(() => { lbl.textContent = 'Audio indisponible'; b.classList.remove('on'); current = null; });
+  a.onended = reset;
+});
+
+function reset(){
+  if(!current) return;
+  current.b.classList.remove('on');
+  current.b.querySelector('.lbl').textContent = 'Écouter la prononciation';
+  current = null;
+}
+
+
+/* ------------------------------------------------------------------
+   INTERRUPTEUR ARABE
+------------------------------------------------------------------ */
+const arBtn = document.getElementById('arToggle');
+const arLbl = document.getElementById('arLbl');
+arBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('show-ar');
+  arBtn.setAttribute('aria-pressed', on);
+  arLbl.textContent = on ? "Masquer l'arabe" : "Afficher l'arabe";
+});
+
+/* ------------------------------------------------------------------
+   QUIZ — les questions sont fabriquées à partir des tableaux :
+   rien à écrire à la main, chaque verbe ajouté au tableau DATA
+   a automatiquement son quiz.
+------------------------------------------------------------------ */
+const TENSES = ['passé','présent','futur'];
+const WHO = {ana:'je','7na':'nous',nta:'tu, masc.',nti:'tu, fém.',ntouma:'vous',houwa:'il',hiya:'elle',houma:'ils / elles'};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const lc = s => s.toLowerCase();
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const who = p => `<b>${p}</b> (${WHO[p]})`;
+const cellLat = (v, i, k) => v.rows[i][2 + k];
+const cellAr  = (v, i, k) => v.rows[i][5 + k];
+
+/* mélange les options et retient la place de la bonne */
+function finish(q, opts){            // opts[0] = bonne réponse
+  const order = shuffle(opts.map((o, i) => i));
+  q.opts = order.map(i => opts[i]);
+  q.correct = order.indexOf(0);
+  return q;
+}
+
+/* A — « ACHETER au passé, avec ana : quelle forme ? » */
+function qForm(v, vi){
+  const i = rnd(8), k = rnd(3), good = cellLat(v, i, k);
+  const seen = new Set([lc(good)]), take = [];
+  const add = (ii, kk) => { const s = cellLat(v, ii, kk); if (!seen.has(lc(s))) { seen.add(lc(s)); take.push({t: esc(s), a: cellAr(v, ii, kk)}); } };
+  const sameTense = shuffle([...Array(8).keys()].filter(x => x !== i)), sameWho = shuffle([0,1,2].filter(x => x !== k));
+  sameTense.forEach(x => { if (take.length < 1) add(x, k); });
+  sameWho.forEach(x => { if (take.length < 2) add(i, x); });
+  shuffle([...Array(24).keys()]).forEach(n => { if (take.length < 3) add(Math.floor(n / 3), n % 3); });
+  if (take.length < 3) return null;
+  const same = v.rows.filter((r, x) => x !== i && lc(r[2 + k]) === lc(good)).map(r => r[1]);
+  const extra = same.length ? ` Même forme pour ${same.map(p => `<b>${p}</b> (${WHO[p]})`).join(' et ')}.` : '';
+  return finish({verb: vi, k, type: 'form',
+    prompt: `« <b>${v.t}</b> » au <b>${TENSES[k]}</b>, avec ${who(v.rows[i][1])} : quelle forme ?`,
+    explain: `<b>${esc(good)}</b> = ${v.t} au ${TENSES[k]}, pour ${who(v.rows[i][1])}.${extra}`},
+    [{t: esc(good), a: cellAr(v, i, k)}, ...take]);
+}
+
+/* B — « Chritou : qui fait l'action, et à quel temps ? » (formes qui n'existent qu'une fois) */
+function qWho(v, vi, avoidK){
+  const count = {};
+  v.rows.forEach(r => [2,3,4].forEach(c => { const s = lc(r[c]); count[s] = (count[s] || 0) + 1; }));
+  let cand = [];
+  for (let i = 0; i < 8; i++) for (let k = 0; k < 3; k++) if (count[lc(cellLat(v, i, k))] === 1) cand.push([i, k]);
+  if (!cand.length) return null;
+  const pref = cand.filter(c => c[1] !== avoidK);
+  const [i, k] = pick(pref.length ? pref : cand);
+  const label = (ii, kk) => `${v.rows[ii][1]} (${WHO[v.rows[ii][1]]}), ${TENSES[kk]}`;
+  const seen = new Set([label(i, k)]), take = [];
+  const add = (ii, kk) => { const l = label(ii, kk); if (!seen.has(l)) { seen.add(l); take.push({t: esc(l), a: ''}); } };
+  add(pick([...Array(8).keys()].filter(x => x !== i)), k);
+  add(i, pick([0,1,2].filter(x => x !== k)));
+  let guard = 0; while (take.length < 3 && guard++ < 50) add(rnd(8), rnd(3));
+  if (take.length < 3) return null;
+  const f = cellLat(v, i, k);
+  return finish({verb: vi, k, type: 'who',
+    prompt: `<b>${esc(f)}</b> : qui fait l'action, et à quel temps ?` + ar(cellAr(v, i, k)),
+    explain: `<b>${esc(f)}</b> = ${who(v.rows[i][1])}, au ${TENSES[k]}.`},
+    [{t: esc(label(i, k)), a: ''}, ...take]);
+}
+
+/* C — phrase en algérien → français ;  E — français → algérien */
+function otherVerbs(vi, n){ return shuffle([...Array(DATA.length).keys()].filter(x => x !== vi)).slice(0, n + 4); }
+function qSentence(v, vi, toFrench){
+  const good = toFrench ? v.ex.fr : v.ex.az, seen = new Set([lc(good)]), take = [];
+  otherVerbs(vi, 3).forEach(j => {
+    const o = DATA[j].ex, s = toFrench ? o.fr : o.az;
+    if (take.length < 3 && !seen.has(lc(s))) { seen.add(lc(s)); take.push({t: esc(s), a: toFrench ? '' : o.ar}); }
+  });
+  if (take.length < 3) return null;
+  const expl = `<b>${esc(v.ex.az)}</b> = ${esc(v.ex.fr)}`;
+  if (toFrench)
+    return finish({verb: vi, k: -1, type: 'sent', explain: expl,
+      prompt: `Que veut dire cette phrase ?<div class="qz-sent"><div class="az">${esc(v.ex.az)}</div>${ar(v.ex.ar)}</div>`},
+      [{t: esc(good), a: ''}, ...take]);
+  return finish({verb: vi, k: -1, type: 'sent', explain: expl,
+    prompt: `Comment dit-on : « ${esc(v.ex.fr)} » ?`},
+    [{t: esc(good), a: v.ex.ar}, ...take]);
+}
+
+function makeQuestion(vi, avoidK){
+  const v = DATA[vi], order = shuffle(['form','who','sent','sentR']);
+  for (const t of order) {
+    const q = t === 'form' ? qForm(v, vi) : t === 'who' ? qWho(v, vi, avoidK) : qSentence(v, vi, t === 'sent');
+    if (q) return q;
+  }
+  return null;
+}
+function verbQuestions(vi){
+  const v = DATA[vi], out = [];
+  const A = qForm(v, vi), B = qWho(v, vi, A ? A.k : -2);
+  if (A) out.push(A);
+  if (B) out.push(B);
+  const dir = Math.random() < .5;
+  const C = qSentence(v, vi, dir);
+  if (C) out.push(C);
+  if (out.length < 3) { const E = qSentence(v, vi, !dir); if (E) out.push(E); }   // verbes sans formes distinctes (ex. devoir)
+  return out;
+}
+function finalQuestions(n){
+  const picked = [0,1,2].flatMap(() => shuffle([...Array(DATA.length).keys()]));
+  const out = [];
+  for (const vi of picked) { if (out.length >= n) break; const q = makeQuestion(vi, -2); if (q) out.push(q); }
+  return out;
+}
+
+/* ---------- affichage ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function optHtml(o, i){ return `<button class="qz-o" type="button" data-o="${i}"><span class="t">${o.t}</span>${o.a ? ar(o.a) : ''}</button>`; }
+
+function showQ(box){
+  const s = box._qz, q = s.qs[s.n];
+  box.innerHTML = `<div class="qz-box">
+    <div class="qz-top"><span>Question ${s.n + 1} sur ${s.qs.length}</span>
+      <button class="qz-x" type="button" data-act="close">Fermer</button></div>
+    <div class="qz-q" tabindex="-1">${q.prompt}</div>
+    <div class="qz-opts">${q.opts.map(optHtml).join('')}</div>
+    <div class="qz-fb" aria-live="polite"></div>
+    <button class="qz-btn" type="button" data-act="next" hidden>${s.n + 1 < s.qs.length ? 'Question suivante' : 'Voir mon score'}</button></div>`;
+  box.querySelector('.qz-q').focus({preventScroll: true});
+  box.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+}
+
+function answer(box, idx){
+  const s = box._qz, q = s.qs[s.n];
+  if (s.done) return;
+  s.done = true;
+  const ok = idx === q.correct;
+  if (ok) s.score++; else s.missed.add(q.verb);
+  box.querySelectorAll('.qz-o').forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) { b.classList.add('ok'); b.insertAdjacentHTML('afterbegin', '<span class="mk" aria-hidden="true">✓</span>'); }
+    else if (i === idx) { b.classList.add('no'); b.insertAdjacentHTML('afterbegin', '<span class="mk" aria-hidden="true">✗</span>'); }
+  });
+  box.querySelector('.qz-fb').innerHTML =
+    `<span class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Bonne réponse.' : 'Pas tout à fait.'}</span> ${q.explain}`;
+  const nb = box.querySelector('[data-act=next]'); nb.hidden = false; nb.focus({preventScroll: true});
+}
+
+function showEnd(box){
+  const s = box._qz, n = s.qs.length, pc = s.score / n, final = s.mode === 'final';
+  const msg = pc === 1 ? 'Sans faute.' : pc >= .7 ? 'Très bien.'
+            : final ? 'Bon début — les verbes à revoir sont juste en dessous.' : 'Relisez le tableau, puis recommencez.';
+  const review = final && s.missed.size
+    ? `<p class="qz-rev">À revoir :</p><div class="qz-chips">${[...s.missed].map(i => `<button class="chip" type="button" data-goto="${i}">${DATA[i].t}</button>`).join('')}</div>` : '';
+  box.innerHTML = `<div class="qz-box"><div class="qz-end">
+    <div class="qz-score">${s.score} / ${n}</div><div class="qz-msg">${msg}</div>${review}
+    <button class="qz-btn" type="button" data-act="again">Recommencer</button>
+    <button class="qz-btn alt" type="button" data-act="close">Fermer</button></div></div>`;
+  box.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+}
+
+function startQuiz(box){
+  const final = box.id === 'fqBox';
+  const qs = final ? finalQuestions(10) : verbQuestions(+box.dataset.verb);
+  if (!qs.length) return;
+  box._qz = {qs, n: 0, score: 0, done: false, missed: new Set(), mode: final ? 'final' : 'verb'};
+  showQ(box);
+}
+function idleQuiz(box){
+  box._qz = null;
+  if (box.id === 'fqBox')
+    box.innerHTML = `<div class="qz-intro"><p>10 questions sur les ${DATA.length} verbes offerts : formes, personnes, phrases. Le score s'affiche à la fin, avec les verbes à revoir.</p></div>
+      <button class="qz-start" type="button" data-act="start"><span class="ico">?</span>Commencer le quiz</button>`;
+  else
+    box.innerHTML = `<button class="qz-start" type="button" data-act="start"><span class="ico">?</span>Se tester sur ce verbe</button>`;
+}
+
+document.addEventListener('click', ev => {
+  const chip = ev.target.closest('[data-goto]');
+  if (chip) {
+    if (q.value) { q.value = ''; q.dispatchEvent(new Event('input')); }
+    const c = cards[+chip.dataset.goto]; c.classList.add('open');
+    c.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
+    return;
+  }
+  const box = ev.target.closest('.qz');
+  if (!box) return;
+  const opt = ev.target.closest('.qz-o');
+  if (opt && !opt.disabled) { answer(box, +opt.dataset.o); return; }
+  const act = ev.target.closest('[data-act]');
+  if (!act) return;
+  const s = box._qz;
+  if (act.dataset.act === 'start' || act.dataset.act === 'again') startQuiz(box);
+  else if (act.dataset.act === 'close') idleQuiz(box);
+  else if (act.dataset.act === 'next') { s.n++; s.done = false; s.n < s.qs.length ? showQ(box) : showEnd(box); }
+});
+
+document.querySelectorAll('.qz').forEach(idleQuiz);
+document.getElementById('fqSub').textContent = '10 questions';
+
+q.addEventListener('input', () => {
+  const t = norm(q.value.trim());
+  let n = 0;
+  cards.forEach(c => {
+    const hit = !t || c.dataset.k.includes(t);
+    c.style.display = hit ? '' : 'none';
+    if (hit) n++;
+  });
+  countEl.textContent = n ? n + (n > 1 ? ' verbes' : ' verbe') : 'Aucun verbe trouvé';
+});
+</script></body></html>
